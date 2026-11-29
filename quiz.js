@@ -37,7 +37,8 @@
   function render() {
     const item = Q[i];
     qbox.innerHTML = "";
-    const lg = document.createElement("legend"); lg.textContent = item.q; qbox.append(lg);
+    const lg = document.createElement("legend"); lg.className = "sr"; lg.textContent = item.q; qbox.append(lg);
+    const qp = document.createElement("p"); qp.className = "q"; qp.textContent = item.q; qp.setAttribute("aria-hidden", "true"); qbox.append(qp);
     if (item.hint) { const h = document.createElement("p"); h.className = "hint"; h.textContent = item.hint; qbox.append(h); }
     const wrap = document.createElement("div"); wrap.className = "opts";
     item.o.forEach(([label], k) => {
@@ -80,7 +81,7 @@
 
     result.innerHTML = "";
     const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-    result.append(el("p", "eyebrow", "Your Funding Check"), el("p", "tier-name", tier[0]), el("p", null, tier[1]));
+    result.append(el("p", "tier-name", tier[0]), el("p", null, tier[1]));
     const sc = el("div", "score"); const bar = el("div", "bar"); const fill = el("i"); fill.style.width = pct + "%"; bar.append(fill);
     sc.append(bar, el("b", null, pct + "/100")); result.append(sc);
 

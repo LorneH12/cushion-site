@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cushion Business Funding</title>
-<meta name="description" content="Free Funding Check for small business owners. See what you may qualify for, fix what's holding you back, and meet licensed lenders. No credit card tricks, no guarantees, no fee for getting a loan.">
+<meta name="description" content="Business consulting for small business owners in their first three years. Take the free 2-minute Funding Check to see what lenders look for and where you stand.">
 <meta property="og:title" content="Cushion Business Funding">
-<meta property="og:description" content="Free Funding Check for small business owners. See what you may qualify for, fix what's holding you back, and meet licensed lenders. No credit card tricks, no guarantees, no fee for getting a loan.">
+<meta property="og:description" content="Business consulting for small business owners in their first three years. Take the free 2-minute Funding Check to see what lenders look for and where you stand.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#4B3FC8">
 <meta name="robots" content="noindex, nofollow"><!-- review build: remove at launch -->
@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home.css">
 <script src="config.js"></script>
 </head>
 <body>
@@ -36,110 +37,157 @@
 </header>
 <main id="main">
 
-<section class="hero" id="top">
-  <div class="hero-copy">
-    <p class="eyebrow">For small business owners the bank said "not yet" to</p>
-    <h1>Get your business funded <i>the right way.</i></h1>
-    <p class="lede">Take the free 2-minute Funding Check. See what you may qualify for, the three things holding you back, and a plan to fix them, before you sign anything expensive.</p>
-    <div class="hero-cta">
-      <a class="btn" href="#check">Start my Funding Check</a>
-      <a class="link" href="#how">How Cushion works →</a>
+<section class="h-hero" id="top">
+  <div class="h-card">
+    <svg class="h-band" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 56V44h120V32h120V20h120V8h120V0h120v56z" fill="currentColor"/>
+    </svg>
+    <div class="h-card-body">
+      <h1>Get funded the right way</h1>
+      <p class="h-lead">Business consulting for owners in their first three years. See what lenders look for, and where you stand.</p>
+      <a class="h-btn" href="#check">Start the free Funding Check</a>
+      <p class="h-links"><a href="program.html">The 60-day Program</a><a href="ebooks.html">Ebooks</a><a href="learn/index.html">Free guides</a></p>
     </div>
-    <ul class="trust">
-      <li>No credit card tricks</li>
-      <li>No fee for getting a loan</li>
-      <li>We never ask for your SSN in the check</li>
+  </div>
+
+  <div class="h-stage" id="check">
+    <svg class="h-motif" viewBox="0 0 400 400" aria-hidden="true">
+      <path d="M0 400V300h100V200h100V100h100V0h100v400z" fill="currentColor"/>
+      <circle cx="350" cy="-40" r="34" class="h-dot"/>
+    </svg>
+    <div class="h-panel" data-ui>
+      <div class="h-panel-top">
+        <h2 id="check-title">Funding Check</h2>
+        <p>Free · 2 minutes · no SSN, no credit pull</p>
+      </div>
+      <form id="quiz" class="quiz" novalidate>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+        <p class="qcount" id="qcount" aria-live="polite"></p>
+        <fieldset id="qbox"></fieldset>
+        <div class="qnav">
+          <button type="button" class="h-btn ghost" id="back">Back</button>
+          <button type="button" class="h-btn" id="next">Next</button>
+        </div>
+      </form>
+      <div id="result" class="result" hidden tabindex="-1"></div>
+    </div>
+  </div>
+</section>
+
+<section class="h-stages" id="how" aria-labelledby="stage-clause">
+  <div class="h-stages-text">
+    <h2 id="stage-clause" aria-live="polite">First, see where you stand</h2>
+    <p id="stage-note">Nine questions show your funding tier and the three gaps lenders would see first.</p>
+  </div>
+  <div class="h-stages-ui">
+    <div class="h-file" data-ui aria-label="Example readiness file">
+      <div class="h-file-head"><b>Readiness file</b><span id="file-score">38</span></div>
+      <div class="h-file-bar"><i id="file-bar" style="width:38%"></i></div>
+      <ul id="file-list">
+        <li data-at="0">Funding Check taken</li>
+        <li data-at="1">LLC registered with the state</li>
+        <li data-at="1">EIN and business bank account</li>
+        <li data-at="2">D-U-N-S number</li>
+        <li data-at="2">3 vendor accounts reporting</li>
+        <li data-at="3">Profit &amp; loss statement</li>
+        <li data-at="3">One-page plan for the money</li>
+      </ul>
+      <p class="h-file-tier">Tier: <b id="file-tier">Build the foundation</b></p>
+    </div>
+  </div>
+  <div class="h-slider">
+    <label for="stage" class="sr">Stage</label>
+    <input type="range" id="stage" min="0" max="3" step="1" value="0">
+    <ol class="h-stage-names">
+      <li>Check</li><li>Foundation</li><li>Business credit</li><li>Lender-ready</li>
+    </ol>
+  </div>
+</section>
+
+<section class="h-pack" aria-labelledby="pack-title">
+  <div class="h-pack-list">
+    <h2 id="pack-title">What lenders ask to see</h2>
+    <ul role="tablist" aria-label="Lender file documents">
+      <li><button role="tab" aria-selected="true" data-doc="pl">Profit &amp; loss</button></li>
+      <li><button role="tab" aria-selected="false" data-doc="bank">Bank statements</button></li>
+      <li><button role="tab" aria-selected="false" data-doc="plan">One-page plan</button></li>
+      <li><button role="tab" aria-selected="false" data-doc="credit">Business credit</button></li>
+      <li><button role="tab" aria-selected="false" data-doc="entity">Entity papers</button></li>
     </ul>
   </div>
-  <div class="hero-card" aria-hidden="true">
-    <div class="meter">
-      <div class="meter-top"><span>Funding readiness</span><b>72</b></div>
-      <div class="bar"><i style="width:72%"></i></div>
-      <ul class="steps">
-        <li class="done">LLC + EIN</li>
-        <li class="done">Business bank account</li>
-        <li class="done">3 months of statements</li>
-        <li class="todo">Business credit file</li>
-        <li class="todo">Profit &amp; loss statement</li>
-      </ul>
-      <p class="tier">Tier: <b>Almost there</b></p>
-    </div>
+  <div class="h-pack-stage">
+    <svg class="h-pack-shape" viewBox="0 0 400 400" aria-hidden="true"><path d="M0 400V300h100V200h100V100h100V0h100v400z" fill="currentColor"/></svg>
+    <div class="h-doc" data-ui id="doc" aria-live="polite"></div>
+    <p class="h-pack-fact" id="doc-fact"></p>
   </div>
 </section>
 
-<section class="band" id="how">
-  <h2>How it works</h2>
-  <ol class="how">
-    <li><span>1</span><h3>Check</h3><p>Answer 9 quick questions. You get your funding tier and what's holding you back. Free, no SSN.</p></li>
-    <li><span>2</span><h3>Get ready</h3><p>Fix the gaps yourself with our ebooks, or do it with us in the 60-day Funding Ready Program.</p></li>
-    <li><span>3</span><h3>Get matched</h3><p>When you're ready, we introduce you to licensed lenders that fit. Free to you. Lenders may pay us a referral fee, and we always tell you.</p></li>
-  </ol>
-</section>
-
-<section class="check" id="check" aria-labelledby="check-title">
-  <div class="check-head">
-    <p class="eyebrow">Free · 2 minutes · no SSN</p>
-    <h2 id="check-title">Your Funding Check</h2>
-  </div>
-  <form id="quiz" class="quiz" novalidate>
-    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-    <p class="qcount" id="qcount" aria-live="polite"></p>
-    <fieldset id="qbox"></fieldset>
-    <div class="qnav">
-      <button type="button" class="btn ghost" id="back">Back</button>
-      <button type="button" class="btn" id="next">Next</button>
-    </div>
-  </form>
-  <div id="result" class="result" hidden tabindex="-1"></div>
-</section>
-
-<section class="band" id="program">
-  <h2>Ways we help</h2>
-  <div class="offers">
-    <article class="offer">
+<section class="h-plans" id="program" aria-labelledby="plans-title">
+  <h2 id="plans-title">Three ways to start</h2>
+  <div class="h-tiles">
+    <article class="h-tile t1">
       <h3>Funding Check</h3>
-      <p class="price">Free</p>
-      <p>Your tier, your top three gaps and your next step, in two minutes.</p>
-      <a class="link" href="#check">Take it →</a>
+      <p class="h-price">Free</p>
+      <ul><li>Your funding tier in 2 minutes</li><li>The three gaps lenders would see</li></ul>
+      <a class="h-strip" href="#check">Take the check</a>
     </article>
-    <article class="offer">
+    <article class="h-tile t2">
       <h3>Ebooks</h3>
-      <p class="price" data-from>from $27</p>
-      <p>The do-it-yourself path: <i>Credit Card Liquidation: Cashing In On Your Credit</i> and <i>How to Become the Bank</i>, with worksheets.</p>
-      <a class="link" href="ebooks.html">See the ebooks →</a>
+      <p class="h-price" data-from>from $27</p>
+      <ul><li>Two plain-English guides</li><li>Worksheets you fill in</li><li>Instant PDF download</li></ul>
+      <img src="assets/covers/become-the-bank.png" alt="Cover of the ebook How to Become the Bank" width="408" height="528" loading="lazy" class="h-cover">
+      <a class="h-strip" href="ebooks.html">See the ebooks</a>
     </article>
-    <article class="offer featured">
-      <p class="tag">Most chosen</p>
+    <article class="h-tile t3">
       <h3>Funding Ready Program</h3>
-      <p class="price">$497 <small>or 2 × $269</small></p>
-      <ul>
-        <li>Entity, EIN and business bank set-up help</li>
-        <li>D-U-N-S number and 3–5 starter vendor credit lines</li>
-        <li>Lender document pack: P&amp;L, statements, one-page plan</li>
-        <li>Readiness review, then free lender introductions</li>
-      </ul>
-      <a class="btn" href="#book" data-soon>Book a free 20-min call</a>
-      <p class="fine">You pay for set-up help and readiness consulting, delivered whether or not you ever borrow. You make every decision. Lender introductions are always free to you.</p>
+      <p class="h-price">$497</p>
+      <ul><li>60 days of readiness consulting</li><li>Four 45-minute calls</li><li>Entity, EIN and bank set-up help</li><li>Business credit starter list</li><li>Lender document pack</li><li>Free lender introductions when you're ready</li></ul>
+      <a class="h-strip" href="program.html">See the Program</a>
     </article>
   </div>
 </section>
 
-<section class="band warn">
-  <h2>What we don't do</h2>
-  <div class="nots">
-    <p><b>No "credit card liquidation."</b> Turning card limits into cash through fake sales breaks card network rules and can get your accounts closed.</p>
-    <p><b>No guarantees.</b> Anyone promising "$100K in 30 days" is selling you something. We tell you what you may qualify for, honestly.</p>
-    <p><b>No loan stacking.</b> We won't push you into multiple cash advances that eat your cash flow.</p>
+<section class="h-reset" aria-labelledby="reset-title">
+  <div class="h-reset-head">
+    <h2 id="reset-title"><span>The 30-day money reset</span> December 2 to 31</h2>
+    <a class="h-btn" href="downloads/cushion-30-day-financial-hygiene-check.pdf" download>Download the free checklist</a>
+  </div>
+  <div class="h-reset-body">
+    <div class="h-weeks" role="tablist" aria-label="Weeks"></div>
+    <div class="h-days" id="days"><noscript><p>One small money task a day, from Wednesday, December 2 to Thursday, December 31. <a href="downloads/cushion-30-day-financial-hygiene-check.pdf">Download the checklist</a>.</p></noscript></div>
   </div>
 </section>
 
-<section class="band" id="faq">
-  <h2>Questions</h2>
-  <details><summary>Is Cushion a lender?</summary><p>No. We help you get ready and introduce you to licensed lenders. The lender decides, sets the terms and gives you their disclosures.</p></details>
-  <details><summary>How does Cushion get paid?</summary><p>From our ebooks and the Program, which are business set-up and consulting, and from referral fees some lenders pay us when a loan funds. Introductions are free to you, and we tell you whenever a lender may pay us.</p></details>
-  <details><summary>Are you financial advisers?</summary><p>No. Cushion is a business consulting and education company. We explain how funding works, help you get set up and ready, and lay out your options and the questions to ask. We don't recommend specific financial products or tell you what to borrow or invest; for personal advice, we'll point you to a licensed professional.</p></details>
-  <details><summary>Will the Funding Check hurt my credit?</summary><p>No. It's a questionnaire with ranges, with no credit pull and no SSN.</p></details>
-  <details><summary>I need cash this week. Can you help?</summary><p>Maybe not, and we'll say so. If an expensive advance is your only option, we'll show you how to read the true cost first.</p></details>
+<section class="h-faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions owners ask</h2>
+  <div class="h-faq-list">
+    <details name="faq"><summary>Is Cushion a lender?</summary><p>No. We're business consultants and educators. We help you get ready and, if you ask, introduce you to licensed lenders. The lender decides, sets the terms and gives you their disclosures.</p></details>
+    <details name="faq"><summary>Are you financial advisers?</summary><p>No. We explain how funding works, help you set up and document your business, and lay out options and the questions to ask. You make the decisions; for personal financial, legal or tax advice we'll point you to a licensed professional.</p></details>
+    <details name="faq"><summary>How does Cushion get paid?</summary><p>From our ebooks and the Program, which are set-up help and consulting, and from referral fees some lenders pay when a loan funds. Introductions are free to you, and we tell you in writing whenever a lender may pay us.</p></details>
+    <details name="faq"><summary>Will the Funding Check hurt my credit?</summary><p>No. It's nine questions with ranges. There's no credit pull and no SSN, and your answers stay in your browser.</p></details>
+    <details name="faq"><summary>How long does it take to become fundable?</summary><p>It depends on your business. Many owners close the set-up gaps in 60 to 90 days; time in business can only grow with the calendar, so starting early matters.</p></details>
+    <details name="faq"><summary>I need money this week. Can you help?</summary><p>Maybe not, and we'll say so. We can show you how to compare the true yearly cost of any offer you're considering, so the decision is made with the real number in front of you.</p></details>
+  </div>
+</section>
+
+<section class="h-close" aria-labelledby="close-title">
+  <div class="h-close-side a" aria-hidden="true"><img src="assets/photos/sky.jpg" alt="" width="800" height="720" loading="lazy"></div>
+  <div class="h-close-main">
+    <h2 id="close-title">Find out where you stand</h2>
+    <p>Nine questions, two minutes, no SSN. You'll see your tier and your next three steps.</p>
+    <a class="h-btn light" href="#check">Start the free Funding Check</a>
+  </div>
+  <div class="h-close-side b" aria-hidden="true"><img src="assets/photos/clouds.jpg" alt="" width="800" height="720" loading="lazy"></div>
+</section>
+
+<section class="h-mark" aria-label="Cushion Business Funding">
+  <svg viewBox="0 0 1200 300" role="img" aria-label="Cushion step mark">
+    <rect x="0" y="210" width="236" height="90"/><rect x="240" y="150" width="236" height="150"/>
+    <rect x="480" y="90" width="236" height="210"/><rect x="720" y="30" width="236" height="270"/>
+    <rect x="960" y="0" width="240" height="300" class="hi"/>
+    <circle cx="1080" cy="120" r="44" class="dot"/>
+  </svg>
+  <p class="h-mark-name">Cushion Business Funding</p>
 </section>
 
 </main>
@@ -173,6 +221,6 @@
   <p class="small">© <span class="yr">2026</span> Cushion Business Funding · <a href="https://www.instagram.com/cushionbusinessservices/" rel="noopener">Instagram</a></p>
 </footer>
 <script src="site.js"></script>
-<script src="quiz.js"></script>
+<script src="quiz.js"></script><script src="home.js"></script>
 </body>
 </html>
