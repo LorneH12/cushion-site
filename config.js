@@ -6,7 +6,7 @@ window.CUSHION_CONTACT = "";   // business email, once the domain is live
 
 // Ebook checkout links (Payhip product pages). The bundle is its own Payhip product.
 window.CUSHION_BUY = {
-  ccl: "",      // Credit Card Liquidation: Cashing In On Your Credit
+  ccl: "",      // Cashing In On Your Credit
   bank: "",     // How to Become the Bank
   bundle: ""    // Both ebooks
 };
